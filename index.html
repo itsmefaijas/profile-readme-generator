@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Profile README Generator</title>
+<meta name="description" content="Make a GitHub profile README in a minute: intro, what you are working on, skill badges, featured repositories and links, with a live preview. Copy the Markdown or download README.md.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Profile README Generator</h1><p>Make the page people see first on your GitHub</p></header>
+<main class="two">
+<section class="card" id="form">
+  <div class="row"><label class="field" style="flex:1">Your name<input id="name" maxlength="60" placeholder="Faijas"></label><label class="field" style="flex:1">GitHub username<input id="username" maxlength="39" placeholder="itsmefaijas"></label></div>
+  <label class="field"><span><input id="wave" type="checkbox" checked> Start with "Hi, I'm … 👋"</span></label>
+  <label class="field">One-line intro<input id="intro" maxlength="200" placeholder="I build small web tools for businesses in Oman."></label>
+  <div class="row"><label class="field" style="flex:1">Working on<input id="working" maxlength="120"></label><label class="field" style="flex:1">Learning<input id="learning" maxlength="120"></label></div>
+  <div class="row"><label class="field" style="flex:1">Ask me about<input id="ask" maxlength="120"></label><label class="field" style="flex:1">Based in<input id="location" maxlength="60"></label></div>
+  <label class="field">Fun fact<input id="fun" maxlength="120"></label>
+  <fieldset><legend>Skills</legend><div class="skills" id="skills"></div></fieldset>
+  <label class="field">Featured repositories (one per line: <code>repo</code>, <code>owner/repo</code> or a GitHub link, then an optional <code> - note</code>)<textarea class="f" id="repos" placeholder="pdf-toolkit - merge and split PDFs in the browser"></textarea></label>
+  <div class="row"><label class="field" style="flex:1">Website (https)<input id="website" type="url"></label><label class="field" style="flex:1">LinkedIn username<input id="linkedin"></label><label class="field" style="flex:1">X username<input id="x"></label></div>
+  <label class="field">Public email (optional, visible to everyone)<input id="email" type="email"></label>
+  <label class="field"><span><input id="stats" type="checkbox"> Add a GitHub stats card (served by the free github-readme-stats service)</span></label>
+</section>
+<section class="card">
+  <h2>Preview</h2><div id="preview" aria-live="polite"></div>
+  <h2>Markdown</h2><textarea id="out" readonly aria-label="Generated README"></textarea>
+  <div class="row"><button class="primary" type="button" id="copy">Copy Markdown</button><button type="button" id="dl">Download README.md</button></div>
+  <p id="msg" class="note" aria-live="polite"></p>
+  <details><summary>How to show it on your profile</summary><ol><li>Create a new public repository named exactly like your username (<span id="repoName">your-username</span>).</li><li>Add this README.md to it.</li><li>Open github.com/<span id="repoName2">your-username</span>: the README now shows at the top of your profile.</li></ol></details>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/profile-readme-generator">Source on GitHub</a> · MIT · Nothing you type leaves this page.</footer>
+<script src="md.js"></script><script src="readme.js"></script><script src="app.js"></script>
+</body></html>

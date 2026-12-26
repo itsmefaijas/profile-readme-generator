@@ -1,0 +1,1 @@
+{ "name": "profile-readme-generator", "version": "1.0.0", "private": true, "description": "GitHub profile README generator with badges and live preview", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
