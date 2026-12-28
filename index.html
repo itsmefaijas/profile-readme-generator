@@ -16,26 +16,36 @@
 <header class="top"><h1>Profile README Generator</h1><p>Make the page people see first on your GitHub</p></header>
 <main class="two">
 <section class="card" id="form">
+  <div class="row tools"><label class="field" style="flex:1">Start from a sample<select id="preset"><option value="">Choose…</option><option value="developer">Developer</option><option value="student">Student</option><option value="freelancer">Freelancer</option><option value="designer">Designer</option><option value="data">Data analyst</option></select></label><button type="button" id="gh" class="btn">Fill from my GitHub</button></div>
   <div class="row"><label class="field" style="flex:1">Your name<input id="name" maxlength="60" placeholder="Faijas"></label><label class="field" style="flex:1">GitHub username<input id="username" maxlength="39" placeholder="itsmefaijas"></label></div>
-  <label class="field"><span><input id="wave" type="checkbox" checked> Start with "Hi, I'm … 👋"</span></label>
+  <div class="row"><label class="field"><span><input id="wave" type="checkbox" checked> Start with "Hi, I'm … 👋"</span></label><label class="field"><span><input id="center" type="checkbox"> Centre the header</span></label><label class="field"><span><input id="views" type="checkbox"> Profile views counter</span></label></div>
   <label class="field">One-line intro<input id="intro" maxlength="200" placeholder="I build small web tools for businesses in Oman."></label>
+  <label class="field">Typing animation (one line each, up to 4)<textarea class="f" id="typing" rows="2" placeholder="Full-stack developer&#10;I love clean code"></textarea></label>
   <div class="row"><label class="field" style="flex:1">Working on<input id="working" maxlength="120"></label><label class="field" style="flex:1">Learning<input id="learning" maxlength="120"></label></div>
   <div class="row"><label class="field" style="flex:1">Ask me about<input id="ask" maxlength="120"></label><label class="field" style="flex:1">Based in<input id="location" maxlength="60"></label></div>
-  <label class="field">Fun fact<input id="fun" maxlength="120"></label>
-  <fieldset><legend>Skills</legend><div class="skills" id="skills"></div></fieldset>
+  <div class="row"><label class="field" style="flex:1">Languages I speak<input id="spoken" maxlength="80"></label><label class="field" style="flex:1">Open to<input id="hire" maxlength="80" placeholder="freelance work"></label><label class="field" style="flex:1">Pronouns<input id="pronouns" maxlength="30"></label></div>
+  <div class="row"><label class="field" style="flex:1">Fun fact<input id="fun" maxlength="120"></label><label class="field" style="flex:1">Favourite quote<input id="quote" maxlength="160"></label></div>
+  <fieldset><legend>Skills <span class="muted" id="skillN"></span></legend><div class="row"><input id="skillQ" type="search" placeholder="Search skills" aria-label="Search skills" style="flex:1"><label class="field" style="flex:1">Badge style<select id="badgeStyle"><option value="for-the-badge">Large</option><option value="flat">Flat</option><option value="flat-square">Flat square</option><option value="plastic">Plastic</option></select></label></div><div class="skills" id="skills"></div></fieldset>
   <label class="field">Featured repositories (one per line: <code>repo</code>, <code>owner/repo</code> or a GitHub link, then an optional <code> - note</code>)<textarea class="f" id="repos" placeholder="pdf-toolkit - merge and split PDFs in the browser"></textarea></label>
-  <div class="row"><label class="field" style="flex:1">Website (https)<input id="website" type="url"></label><label class="field" style="flex:1">LinkedIn username<input id="linkedin"></label><label class="field" style="flex:1">X username<input id="x"></label></div>
-  <label class="field">Public email (optional, visible to everyone)<input id="email" type="email"></label>
-  <label class="field"><span><input id="stats" type="checkbox"> Add a GitHub stats card (served by the free github-readme-stats service)</span></label>
+  <label class="field">Show projects as<select id="repoLayout"><option value="list">A list</option><option value="table">A table with stars</option></select></label>
+  <fieldset><legend>Links</legend>
+  <div class="row"><label class="field" style="flex:1">Website (https)<input id="website" type="url"></label><label class="field" style="flex:1">LinkedIn<input id="linkedin"></label><label class="field" style="flex:1">X<input id="x"></label></div>
+  <div class="row"><label class="field" style="flex:1">Instagram<input id="instagram"></label><label class="field" style="flex:1">YouTube<input id="youtube" placeholder="@channel"></label><label class="field" style="flex:1">Dev.to<input id="devto"></label></div>
+  <div class="row"><label class="field" style="flex:1">Medium<input id="medium"></label><label class="field" style="flex:1">Stack Overflow (link)<input id="stackoverflow"></label><label class="field" style="flex:1">LeetCode<input id="leetcode"></label></div>
+  <div class="row"><label class="field" style="flex:1">Kaggle<input id="kaggle"></label><label class="field" style="flex:1">Dribbble<input id="dribbble"></label><label class="field" style="flex:1">Show links as<select id="linkStyle"><option value="text">Text links</option><option value="badges">Badges</option></select></label></div>
+  <label class="field">Public email (optional, visible to everyone)<input id="email" type="email"></label></fieldset>
+  <label class="field">Your own section (Markdown)<input id="customTitle" maxlength="60" placeholder="More about me"><textarea class="f" id="customBody" placeholder="Anything else you want to share."></textarea></label>
+  <fieldset><legend>GitHub cards (served by free public services)</legend><div class="row"><label class="field"><span><input id="stats" type="checkbox"> Stats</span></label><label class="field"><span><input id="langs" type="checkbox"> Top languages</span></label><label class="field"><span><input id="streak" type="checkbox"> Streak</span></label><label class="field">Card theme<select id="theme"></select></label><label class="field">Accent<input id="accent" type="color" value="#2563eb"></label></div></fieldset>
+  <div class="row"><button type="button" class="btn" id="exp">Save my answers</button><label class="btn file">Load answers<input type="file" id="imp" accept="application/json,.json" hidden></label><button type="button" class="btn" id="reset">Start over</button></div>
 </section>
-<section class="card">
-  <h2>Preview</h2><div id="preview" aria-live="polite"></div>
+<section class="card sticky">
+  <div class="row between"><h2>Preview</h2><label><input id="dark" type="checkbox"> Dark preview</label></div><div id="preview" aria-live="polite"></div>
   <h2>Markdown</h2><textarea id="out" readonly aria-label="Generated README"></textarea>
-  <div class="row"><button class="primary" type="button" id="copy">Copy Markdown</button><button type="button" id="dl">Download README.md</button></div>
+  <div class="row"><button class="primary" type="button" id="copy">Copy Markdown</button><button type="button" id="dl">Download README.md</button><span class="muted" id="size"></span></div>
   <p id="msg" class="note" aria-live="polite"></p>
   <details><summary>How to show it on your profile</summary><ol><li>Create a new public repository named exactly like your username (<span id="repoName">your-username</span>).</li><li>Add this README.md to it.</li><li>Open github.com/<span id="repoName2">your-username</span>: the README now shows at the top of your profile.</li></ol></details>
 </section>
 </main>
-<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/profile-readme-generator">Source on GitHub</a> · MIT · Nothing you type leaves this page. · <a href="https://github.com/itsmefaijas">More projects</a></footer>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/profile-readme-generator">Source on GitHub</a> · MIT · Your answers stay in this browser. Fill from my GitHub reads your public profile from GitHub. · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="md.js"></script><script src="readme.js"></script><script src="app.js"></script>
 </body></html>

@@ -6,12 +6,16 @@ Make the README that shows at the top of your GitHub profile in a minute. Fill i
 
 ## Features
 
-- Greeting, intro and quick facts (working on, learning, ask me about, based in, fun fact)
-- 30 skill badges from shields.io (JavaScript, Python, Flutter, Docker, Figma and more)
-- Featured repositories from `repo`, `owner/repo` or full GitHub links, each with an optional note
-- Links to GitHub, LinkedIn, X, your website and an optional public email
-- Optional GitHub stats card
-- Live preview that looks like GitHub, copy and download buttons
+- Start from a sample (developer, student, freelancer, designer, data analyst) or fill your name, bio, location, website and best projects from your public GitHub profile
+- Greeting, intro, a typing animation line and quick facts (working on, learning, ask me about, based in, languages, open to, pronouns, fun fact) and a favourite quote
+- Centred header and a profile views counter
+- 65 skill badges from shields.io with search and four badge styles
+- Featured repositories from `repo`, `owner/repo` or full GitHub links, each with an optional note, as a list or a table with star counts
+- Links to GitHub, LinkedIn, X, Instagram, YouTube, Dev.to, Medium, Stack Overflow, LeetCode, Kaggle, Dribbble, your website and an optional email, as text or badges
+- Your own Markdown section
+- GitHub stats, top languages and streak cards with eight themes and your accent colour
+- Live preview that looks like GitHub, in light or dark, copy and download buttons
+- Save your answers to a file and load them later
 - Your text is escaped for Markdown, so stars, brackets and HTML show as typed
 - Your answers are saved in this browser only
 
